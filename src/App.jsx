@@ -1,35 +1,51 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// App.jsx
+import { useState } from 'react';
+import Home from './pages/Home';
+import DataList from './pages/DataList';
+import About from './pages/About';
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Track which page to show
+  const [currentPage, setCurrentPage] = useState('home');
+
+  // Three separate functions to change pages
+  function goToHomePage() {
+    setCurrentPage('home');
+  }
+  
+  function goToDataListPage() {
+    setCurrentPage('list');
+  }
+  
+  function goToAboutPage() {
+    setCurrentPage('about');
+  }
+
+  // Decide which page to show using if statements
+  let content = <Home />;
+  if (currentPage === 'home'){
+    content = <Home />
+  }
+  else if (currentPage === 'list') {
+    content = <DataList />;
+  } else if (currentPage === 'about') {
+    content = <About />;
+  } 
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <header>
+        <nav>
+          <button onClick={goToHomePage}>Home</button>
+          <button onClick={goToDataListPage}>Data List</button>
+          <button onClick={goToAboutPage}>About</button>
+        </nav>
+      </header>
+      <div className="app">
+        {content}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
